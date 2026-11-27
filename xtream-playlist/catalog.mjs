@@ -216,7 +216,7 @@ function build() {
   MOVIE_GENRES.forEach((g, gi) => {
     const categoryId = String(100 + gi);
     vodCategories.push({ category_id: categoryId, category_name: g.name, parent_id: 0 });
-    for (const title of g.titles) {
+    g.titles.forEach((title, ti) => {
       const r = rng(`movie:${title}`);
       const year = g.name === "New Releases" ? r.int(2025, 2026) : r.int(1998, 2025);
       const plot = r.pick(MOVIE_PLOTS[g.name]).replace("{a}", person(r));
@@ -235,8 +235,10 @@ function build() {
         added: NOW - (g.name === "New Releases" ? r.int(1, 20) : r.int(30, 900)) * DAY,
         slug: slug(title),
         palette: gi,
+        // New Releases get bright artwork, cycling hues along the row (see artwork.mjs).
+        vivid: g.name === "New Releases" ? ti : undefined,
       });
-    }
+    });
   });
 
   const seriesCategories = [];

@@ -6,7 +6,16 @@ subscription — for demos, development and app-store screenshots.
 Everything it serves is invented: film and series titles, channel names,
 people, plots and the TV guide. Posters, backdrops, episode stills and
 channel logos are drawn as SVG from each title, so there are no third-party
-images, brands or streams involved. The catalogue is seeded, so every run
+images, brands or streams involved. Each genre has its own illustrated scenes
+(ringed planets for sci-fi, neon skylines for thrillers, striped retro suns
+for action, misty forests for horror, sunset bokeh for romance, sunny hills
+for kids, mountains and oceans for documentaries, pop-art for comedy) and each
+title picks its own hue (from the whole colour wheel) and colour harmony, with
+genres mixing several scenes, so a category row is a varied shelf of key art in
+app-store screenshots rather than one colour scheme repeated. New Releases
+use a brighter set: daylight scenes cycling purple, yellow, orange, red and
+green along the row. Channel logos are gradient badges with a glyph for their group.
+See `artwork.mjs`. The catalogue is seeded, so every run
 serves exactly the same content and screenshots can be retaken identically.
 
 ## Run

@@ -271,19 +271,19 @@ function artwork(res, path) {
   const [, , kind, a, b] = path.replace(/\.svg$/, "").split("/");
   if (kind === "poster") {
     const item = a === "movie" ? movieById.get(b) : seriesById.get(b);
-    if (item) return svg(res, posterSvg({ title: item.title, year: item.year, genre: item.genre, palette: item.palette }));
+    if (item) return svg(res, posterSvg({ title: item.title, year: item.year, genre: item.genre, vivid: item.vivid }));
   }
   if (kind === "backdrop") {
     const item = a === "movie" ? movieById.get(b) : seriesById.get(b);
-    if (item) return svg(res, backdropSvg({ title: item.title, palette: item.palette }));
+    if (item) return svg(res, backdropSvg({ title: item.title, genre: item.genre, vivid: item.vivid }));
   }
   if (kind === "still") {
     const item = seriesById.get(a);
-    if (item) return svg(res, backdropSvg({ title: item.title, palette: item.palette, subtitle: b }));
+    if (item) return svg(res, backdropSvg({ title: item.title, genre: item.genre, subtitle: b }));
   }
   if (kind === "logo") {
     const c = channelById.get(a);
-    if (c) return svg(res, logoSvg({ name: c.name, palette: c.palette }));
+    if (c) return svg(res, logoSvg({ name: c.name, group: c.group }));
   }
   return send(res, 404, "Not found", "text/plain");
 }
